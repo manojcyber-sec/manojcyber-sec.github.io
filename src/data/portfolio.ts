@@ -1,5 +1,6 @@
 export interface NavItem {
   id: string;
+  path: string;
   label: string;
   shortCode: string;
 }
@@ -129,13 +130,12 @@ export const EDUCATION: EducationItem[] = [
 ];
 
 export const NAV_ITEMS: NavItem[] = [
-  { id: 'hero', label: 'Home', shortCode: '00' },
-  { id: 'about', label: 'About', shortCode: '01' },
-  { id: 'skills', label: 'Skills', shortCode: '02' },
-  { id: 'projects', label: 'Projects', shortCode: '03' },
-  { id: 'training', label: 'Training', shortCode: '04' },
-  { id: 'certifications', label: 'Certifications', shortCode: '05' },
-  { id: 'contact', label: 'Contact', shortCode: '06' },
+  { id: 'home', path: '/', label: 'Home', shortCode: '00' },
+  { id: 'about', path: '/about', label: 'About', shortCode: '01' },
+  { id: 'skills', path: '/skills', label: 'Skills', shortCode: '02' },
+  { id: 'projects', path: '/projects', label: 'Projects', shortCode: '03' },
+  { id: 'credentials', path: '/credentials', label: 'Credentials', shortCode: '04' },
+  { id: 'contact', path: '/contact', label: 'Contact', shortCode: '05' },
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [
