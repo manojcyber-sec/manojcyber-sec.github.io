@@ -1,24 +1,33 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, Download, Mail, MapPin } from 'lucide-react';
 import { PROFILE } from '../../data/portfolio';
 import { NetworkCanvas } from '../ui/NetworkCanvas';
-import { DecryptText } from '../ui/DecryptText';
 import { RadarShield } from '../ui/RadarShield';
 import { TriageTerminal } from '../ui/TriageTerminal';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
 export function HeroSection() {
   const prefersReduced = usePrefersReducedMotion();
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const panelY = useTransform(scrollYProgress, [0, 1], [0, prefersReduced ? 0 : 42]);
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, prefersReduced ? 0 : 18]);
 
   return (
     <section
+      ref={sectionRef}
       id="hero"
       className="relative flex min-h-[100svh] items-center overflow-hidden pt-24 pb-16 sm:pt-28 sm:pb-24"
     >
       {/* Interactive network-node canvas background */}
       <NetworkCanvas />
 
-      {/* Subtle radial vignette for readability */}
+      {/* Subtle radial vignette for crisp readability */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(57,255,136,0.06),transparent_55%),linear-gradient(to_bottom,rgba(5,8,7,0.35),rgba(5,8,7,0.75)_70%,#050807)]"
@@ -27,39 +36,40 @@ export function HeroSection() {
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left column: Identity & CTAs */}
-          <div className="lg:col-span-7">
+          <motion.div style={{ y: copyY }} className="lg:col-span-7">
             <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
+              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
               className="mb-5 inline-flex flex-wrap items-center gap-2 rounded-full border border-[#39ff88]/25 bg-[#0c1410]/90 px-3.5 py-1.5 font-mono text-xs text-[#d7ffe6]"
             >
               <span className="h-2 w-2 rounded-full bg-[#39ff88] glow-dot-accent animate-status-pulse" />
               <span className="text-[#39ff88]">{PROFILE.role}</span>
             </motion.div>
 
-            <DecryptText
-              text={PROFILE.name}
-              as="h1"
-              immediate
-              delayMs={120}
+            <motion.h1
+              initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.48, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
               className="font-display text-4xl font-bold leading-[1.06] tracking-tight text-[#d7ffe6] sm:text-5xl lg:text-6xl"
-            />
+            >
+              {PROFILE.name}
+            </motion.h1>
 
             <motion.p
               initial={prefersReduced ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.14 }}
+              transition={{ duration: 0.46, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
               className="mt-5 max-w-xl text-base leading-relaxed text-[#8fb89f] sm:text-lg"
             >
-              B.Tech CSE (Cybersecurity) student focused on security monitoring, threat detection,
+              Cybersecurity undergraduate focused on security monitoring, threat detection,
               log analysis, incident response, and application security fundamentals.
             </motion.p>
 
             <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.22 }}
+              transition={{ duration: 0.44, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
               className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-[#8fb89f]"
             >
               <span className="inline-flex items-center gap-1.5">
@@ -75,15 +85,18 @@ export function HeroSection() {
             <motion.div
               initial={prefersReduced ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.28 }}
+              transition={{ duration: 0.45, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
               className="mt-8 flex flex-wrap items-center gap-3.5"
             >
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#39ff88] px-5 py-3 font-mono text-xs font-semibold text-[#050807] transition hover:bg-[#5cff9d] glow-box-accent"
+                className="group inline-flex items-center gap-2 rounded-xl bg-[#39ff88] px-5 py-3 font-mono text-xs font-semibold text-[#050807] transition hover:bg-[#5cff9d] glow-box-accent"
               >
                 Explore Projects
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </a>
 
               <a
@@ -103,16 +116,17 @@ export function HeroSection() {
                 Contact
               </a>
             </motion.div>
-          </div>
+          </motion.div>
 
-          {/* Right column: Radar Shield + Typing Triage Terminal */}
+          {/* Right column: Radar Shield + Typing Triage Terminal with subtle scroll depth */}
           <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+            style={{ y: panelY }}
+            initial={prefersReduced ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.54, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             className="relative flex flex-col items-center gap-4 lg:col-span-5"
           >
-            <div className="flex w-full items-center justify-between gap-4 rounded-2xl border border-[#39ff88]/15 bg-[#0c1410]/70 px-4 py-3 backdrop-blur-sm">
+            <div className="flex w-full items-center justify-between gap-4 rounded-2xl border border-[#39ff88]/15 bg-[#0c1410]/78 px-4 py-3 backdrop-blur-sm">
               <div>
                 <p className="font-mono text-[10px] tracking-widest text-[#39ff88] uppercase">
                   Defensive Monitor

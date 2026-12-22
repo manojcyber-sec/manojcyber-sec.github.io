@@ -34,7 +34,7 @@ export function ContactSection() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <SectionHeading
               index="06"
               eyebrow="Contact"
@@ -73,21 +73,21 @@ export function ContactSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.48, delay: 0.12 }}
-            className="space-y-3 lg:col-span-6"
+            className="min-w-0 space-y-3 lg:col-span-6"
           >
             {/* Email Card with Copy button */}
-            <div className="surface-card flex flex-wrap items-center justify-between gap-3 rounded-2xl p-5">
-              <div className="flex min-w-0 items-center gap-3.5">
+            <div className="surface-card flex flex-wrap items-center justify-between gap-3 rounded-2xl p-5 overflow-hidden">
+              <div className="flex min-w-0 flex-1 items-center gap-3.5">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#39ff88]/25 bg-[#050807] text-[#39ff88]">
                   <Mail className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <p className="font-mono text-[10px] tracking-wider text-[#8fb89f] uppercase">
                     Email
                   </p>
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="block truncate font-mono text-sm text-[#d7ffe6] transition hover:text-[#39ff88]"
+                    className="block break-all font-mono text-[13px] text-[#d7ffe6] transition hover:text-[#39ff88] sm:truncate sm:text-sm sm:break-normal"
                   >
                     {PROFILE.email}
                   </a>
@@ -119,9 +119,9 @@ export function ContactSection() {
               href={PROFILE.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="surface-card group flex items-center justify-between gap-3 rounded-2xl p-5"
+              className="surface-card group flex items-center justify-between gap-3 overflow-hidden rounded-2xl p-5"
             >
-              <div className="flex min-w-0 items-center gap-3.5">
+              <div className="flex min-w-0 flex-1 items-center gap-3.5">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#39ff88]/25 bg-[#050807] text-[#39ff88]">
                   <LinkedinIcon className="h-4 w-4" />
                 </span>
@@ -145,9 +145,9 @@ export function ContactSection() {
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="surface-card group flex items-center justify-between gap-3 rounded-2xl p-5"
+              className="surface-card group flex items-center justify-between gap-3 overflow-hidden rounded-2xl p-5"
             >
-              <div className="flex min-w-0 items-center gap-3.5">
+              <div className="flex min-w-0 flex-1 items-center gap-3.5">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#39ff88]/25 bg-[#050807] text-[#39ff88]">
                   <GithubIcon className="h-4 w-4" />
                 </span>

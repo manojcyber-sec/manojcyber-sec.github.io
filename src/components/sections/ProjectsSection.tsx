@@ -1,14 +1,29 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Layers, Clock, CheckCircle2, Users } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Layers,
+  Clock,
+  CheckCircle2,
+  Users,
+  Calendar,
+  Maximize2,
+} from 'lucide-react';
+import { PROJECTS, type ProjectItem } from '../../data/portfolio';
 import { GithubIcon } from '../ui/BrandIcons';
-import { PROJECTS } from '../../data/portfolio';
 import { SectionHeading } from '../ui/SectionHeading';
-import { TiltCard } from '../ui/TiltCard';
+import { SpotlightCard } from '../ui/SpotlightCard';
 import { AttackReplay } from '../ui/AttackReplay';
+import { ProjectModal } from '../ui/ProjectModal';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
-export function ProjectsSection() {
+interface ProjectsSectionProps {
+  externalReplayTrigger?: number;
+}
+
+export function ProjectsSection({ externalReplayTrigger = 0 }: ProjectsSectionProps) {
   const prefersReduced = usePrefersReducedMotion();
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const featured = PROJECTS.find((p) => p.featured);
   const secondary = PROJECTS.filter((p) => !p.featured);
 
@@ -29,7 +44,7 @@ export function ProjectsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.12 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-12 overflow-hidden rounded-3xl border border-[#39ff88]/28 bg-[#0c1410] shadow-[0_0_50px_-24px_rgba(57,255,136,0.3)]"
+            className="mt-12 overflow-hidden rounded-3xl border border-[#39ff88]/28 bg-[#0c1410] shadow-[0_0_50px_-24px_rgba(57,255,136,0.28)]"
           >
             {/* Top accent rail */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#39ff88]/15 bg-[#070d0a] px-6 py-3.5 sm:px-8">
@@ -38,7 +53,10 @@ export function ProjectsSection() {
                   <Layers className="h-3 w-3" aria-hidden="true" />
                   Featured Case Study
                 </span>
-                <span className="font-mono text-xs text-[#8fb89f]">{featured.category}</span>
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#8fb89f]">
+                  <Calendar className="h-3 w-3 text-[#39ff88]/80" aria-hidden="true" />
+                  {featured.period}
+                </span>
               </div>
 
               {featured.githubUrl && (
@@ -97,7 +115,7 @@ export function ProjectsSection() {
                   {featured.caseStudy.pipeline.map((stage) => (
                     <div
                       key={stage.step}
-                      className="rounded-xl border border-[#39ff88]/14 bg-[#050807]/70 p-4"
+                      className="rounded-xl border border-[#39ff88]/14 bg-[#050807]/70 p-4 transition hover:border-[#39ff88]/30"
                     >
                       <span className="font-mono text-xs font-semibold text-[#39ff88]">
                         {stage.step}
@@ -113,13 +131,13 @@ export function ProjectsSection() {
                 </div>
               </div>
 
-              {/* Interactive Attack to Detection Replay */}
-              <AttackReplay />
+              {/* Interactive SVG Attack to Detection Replay */}
+              <AttackReplay externalTrigger={externalReplayTrigger} />
 
               {/* Outcome footer */}
               <div className="flex flex-col justify-between gap-4 border-t border-[#39ff88]/12 pt-5 sm:flex-row sm:items-center">
                 <p className="max-w-2xl text-sm text-[#8fb89f]">
-                  <span className="font-mono text-xs text-[#39ff88] uppercase mr-2">Summary:</span>
+                  <span className="mr-2 font-mono text-xs text-[#39ff88] uppercase">Summary:</span>
                   {featured.caseStudy.outcome}
                 </p>
                 {featured.githubUrl && (
@@ -138,7 +156,7 @@ export function ProjectsSection() {
           </motion.article>
         )}
 
-        {/* Secondary Projects Grid with 3D Tilt Cards */}
+        {/* Secondary Projects Grid with Spotlight Cards */}
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {secondary.map((project, idx) => {
             const isInProgress = project.status === 'In Progress';
@@ -150,12 +168,12 @@ export function ProjectsSection() {
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{
                   duration: 0.44,
-                  delay: prefersReduced ? 0 : idx * 0.08,
+                  delay: prefersReduced ? 0 : idx * 0.07,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 className="flex"
               >
-                <TiltCard className="flex w-full flex-col p-6">
+                <SpotlightCard as="article" className="flex h-full w-full flex-col p-6">
                   <div className="flex h-full flex-col">
                     <div className="flex items-start justify-between gap-3">
                       <span
@@ -175,21 +193,24 @@ export function ProjectsSection() {
                         {project.status}
                       </span>
 
-                      {project.githubUrl && (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`Open ${project.title} on GitHub`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#39ff88]/18 bg-[#050807] text-[#8fb89f] transition hover:border-[#39ff88] hover:text-[#39ff88]"
-                        >
-                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                        </a>
-                      )}
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(project)}
+                        aria-label={`Inspect details for ${project.title}`}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#39ff88]/18 bg-[#050807] text-[#8fb89f] transition hover:border-[#39ff88] hover:text-[#39ff88]"
+                        title="Inspect project details"
+                      >
+                        <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
                     </div>
 
-                    <p className="mt-4 font-mono text-[11px] text-[#5e826c]">{project.category}</p>
-                    <h3 className="mt-1 font-display text-xl font-bold leading-snug text-[#d7ffe6]">
+                    <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-[#5e826c]">
+                      <span>{project.period}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{project.category}</span>
+                    </div>
+
+                    <h3 className="mt-1.5 font-display text-lg font-bold leading-snug text-[#d7ffe6]">
                       {project.title}
                     </h3>
 
@@ -208,18 +229,6 @@ export function ProjectsSection() {
                       </div>
                     )}
 
-                    <ul className="mt-4 space-y-2 text-xs leading-relaxed text-[#8fb89f]">
-                      {project.highlights.map((point) => (
-                        <li key={point} className="flex items-start gap-2">
-                          <span
-                            className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#39ff88]"
-                            aria-hidden="true"
-                          />
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-
                     <div className="mt-auto pt-6">
                       <div className="flex flex-wrap gap-1.5">
                         {project.stack.map((tech) => (
@@ -232,29 +241,42 @@ export function ProjectsSection() {
                         ))}
                       </div>
 
-                      {project.githubUrl ? (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs text-[#39ff88] transition hover:text-[#7affb0]"
+                      <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#39ff88]/10 pt-4">
+                        {project.githubUrl ? (
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 font-mono text-xs text-[#39ff88] transition hover:text-[#7affb0]"
+                          >
+                            <GithubIcon className="h-3.5 w-3.5" />
+                            GitHub
+                          </a>
+                        ) : (
+                          <span className="font-mono text-xs text-[#5e826c]">
+                            Repo upcoming
+                          </span>
+                        )}
+
+                        <button
+                          type="button"
+                          onClick={() => setSelectedProject(project)}
+                          className="inline-flex items-center gap-1 font-mono text-xs text-[#8fb89f] transition hover:text-[#d7ffe6]"
                         >
-                          <GithubIcon className="h-3.5 w-3.5" />
-                          View on GitHub
-                        </a>
-                      ) : (
-                        <p className="mt-4 font-mono text-xs text-[#5e826c]">
-                          Repository link not yet published
-                        </p>
-                      )}
+                          Details
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      </div>
                     </div>
                   </div>
-                </TiltCard>
+                </SpotlightCard>
               </motion.div>
             );
           })}
         </div>
       </div>
+
+      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
     </section>
   );
 }

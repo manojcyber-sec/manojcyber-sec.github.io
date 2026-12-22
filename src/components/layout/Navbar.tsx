@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react';
 import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
-import { Menu, X, ShieldCheck, Download } from 'lucide-react';
+import { Menu, X, ShieldCheck, Download, Search } from 'lucide-react';
 import { NAV_ITEMS, PROFILE } from '../../data/portfolio';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
-export function Navbar() {
+interface NavbarProps {
+  onOpenPalette: () => void;
+}
+
+export function Navbar({ onOpenPalette }: NavbarProps) {
   const prefersReduced = usePrefersReducedMotion();
   const [activeId, setActiveId] = useState<string>('hero');
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -77,7 +81,6 @@ export function Navbar() {
           : 'border-b border-transparent bg-[#050807]/60 backdrop-blur-sm'
       }`}
     >
-      {/* Skip to content link for keyboard users */}
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#39ff88] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-[#050807]"
@@ -133,12 +136,25 @@ export function Navbar() {
           })}
         </div>
 
-        {/* Desktop Resume CTA + Mobile toggle */}
-        <div className="flex items-center gap-2.5">
+        {/* Actions */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onOpenPalette}
+            aria-label="Open quick command palette"
+            className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#39ff88]/20 bg-[#0c1410] px-2.5 font-mono text-[11px] text-[#8fb89f] transition hover:border-[#39ff88]/45 hover:text-[#d7ffe6]"
+          >
+            <Search className="h-3.5 w-3.5 text-[#39ff88]" aria-hidden="true" />
+            <span className="hidden sm:inline">Search</span>
+            <kbd className="hidden rounded border border-white/10 bg-[#050807] px-1.5 py-0.5 text-[10px] text-[#5e826c] md:inline">
+              Ctrl K
+            </kbd>
+          </button>
+
           <a
             href={PROFILE.resumePath}
             download={PROFILE.resumeFilename}
-            className="hidden items-center gap-1.5 rounded-lg border border-[#39ff88]/35 bg-[#39ff88]/10 px-3.5 py-2 font-mono text-xs font-medium text-[#39ff88] transition hover:border-[#39ff88] hover:bg-[#39ff88]/18 sm:inline-flex"
+            className="hidden h-9 items-center gap-1.5 rounded-lg border border-[#39ff88]/35 bg-[#39ff88]/10 px-3.5 font-mono text-xs font-medium text-[#39ff88] transition hover:border-[#39ff88] hover:bg-[#39ff88]/18 sm:inline-flex"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             Resume
@@ -150,12 +166,12 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-menu"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#39ff88]/20 bg-[#0c1410] text-[#d7ffe6] transition hover:border-[#39ff88]/50 hover:text-[#39ff88] lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#39ff88]/20 bg-[#0c1410] text-[#d7ffe6] transition hover:border-[#39ff88]/50 hover:text-[#39ff88] lg:hidden"
           >
             {mobileOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
+              <X className="h-4.5 w-4.5" aria-hidden="true" />
             ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
+              <Menu className="h-4.5 w-4.5" aria-hidden="true" />
             )}
           </button>
         </div>

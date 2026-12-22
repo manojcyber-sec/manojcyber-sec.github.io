@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Shield, Wrench, Radar, Lock, Network, Code2 } from 'lucide-react';
 import { SKILL_GROUPS } from '../../data/portfolio';
 import { SectionHeading } from '../ui/SectionHeading';
+import { SpotlightCard } from '../ui/SpotlightCard';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
 const GROUP_ICONS: Record<string, typeof Shield> = {
@@ -33,7 +34,7 @@ export function SkillsSection() {
           {SKILL_GROUPS.map((group, idx) => {
             const Icon = GROUP_ICONS[group.id] ?? Shield;
             return (
-              <motion.article
+              <motion.div
                 key={group.id}
                 initial={prefersReduced ? false : { opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -43,35 +44,42 @@ export function SkillsSection() {
                   delay: prefersReduced ? 0 : idx * 0.05,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="surface-card flex h-full flex-col rounded-2xl p-6"
+                className="flex"
               >
-                <div className="mb-4 flex items-start justify-between gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#39ff88]/25 bg-[#050807] text-[#39ff88]">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <span className="font-mono text-[10px] tracking-widest text-[#5e826c] uppercase">
-                    {group.code}
-                  </span>
-                </div>
+                <SpotlightCard as="article" className="flex h-full w-full flex-col p-6">
+                  <div className="flex h-full flex-col">
+                    <div className="mb-4 flex items-start justify-between gap-3">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#39ff88]/25 bg-[#050807] text-[#39ff88]">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span className="font-mono text-[10px] tracking-widest text-[#5e826c] uppercase">
+                        {group.code}
+                      </span>
+                    </div>
 
-                <h3 className="font-display text-lg font-semibold text-[#d7ffe6]">
-                  {group.title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#8fb89f]">
-                  {group.description}
-                </p>
+                    <h3 className="font-display text-lg font-semibold text-[#d7ffe6]">
+                      {group.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#8fb89f]">
+                      {group.description}
+                    </p>
 
-                <ul className="mt-5 flex flex-wrap gap-2 pt-1" aria-label={`${group.title} skills`}>
-                  {group.skills.map((skill) => (
-                    <li
-                      key={skill}
-                      className="rounded-md border border-[#39ff88]/16 bg-[#050807]/90 px-2.5 py-1 font-mono text-[11.5px] text-[#d7ffe6]/92 transition hover:border-[#39ff88]/45 hover:text-[#39ff88]"
+                    <ul
+                      className="mt-5 flex flex-wrap gap-2 pt-1"
+                      aria-label={`${group.title} skills`}
                     >
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
-              </motion.article>
+                      {group.skills.map((skill) => (
+                        <li
+                          key={skill}
+                          className="rounded-md border border-[#39ff88]/16 bg-[#050807]/90 px-2.5 py-1 font-mono text-[11.5px] text-[#d7ffe6]/92 transition hover:border-[#39ff88]/45 hover:text-[#39ff88]"
+                        >
+                          {skill}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </SpotlightCard>
+              </motion.div>
             );
           })}
         </div>

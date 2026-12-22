@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { DecryptText } from './DecryptText';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
 interface SectionHeadingProps {
@@ -24,7 +23,7 @@ export function SectionHeading({
       initial={prefersReduced ? false : { opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
       className={align === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}
     >
       <div
@@ -38,11 +37,9 @@ export function SectionHeading({
         <span>{eyebrow}</span>
       </div>
 
-      <DecryptText
-        text={title}
-        as="h2"
-        className="font-display text-3xl font-bold tracking-tight text-[#d7ffe6] sm:text-4xl"
-      />
+      <h2 className="font-display text-3xl font-bold tracking-tight text-[#d7ffe6] sm:text-4xl">
+        {title}
+      </h2>
 
       {description && (
         <p className="mt-3 text-base leading-relaxed text-[#8fb89f]">{description}</p>

@@ -4,6 +4,15 @@ export interface NavItem {
   shortCode: string;
 }
 
+export interface EducationItem {
+  id: string;
+  institution: string;
+  location: string;
+  credential: string;
+  period: string;
+  score: string;
+}
+
 export interface SkillGroup {
   id: string;
   title: string;
@@ -16,6 +25,7 @@ export interface ProjectItem {
   id: string;
   title: string;
   category: string;
+  period: string;
   status: 'Completed' | 'In Progress' | 'Demonstration';
   featured?: boolean;
   summary: string;
@@ -42,6 +52,8 @@ export interface TrainingItem {
   status: string;
   category: 'Lab' | 'Platform' | 'Internship' | 'Hackathon';
   details: string[];
+  linkUrl?: string;
+  linkLabel?: string;
 }
 
 export interface CertificationItem {
@@ -61,6 +73,7 @@ export interface TerminalLine {
 export interface SimulationStep {
   id: string;
   stage: string;
+  shortLabel: string;
   label: string;
   actor: string;
   detail: string;
@@ -74,14 +87,14 @@ export const PROFILE = {
   role: 'Aspiring Blue Team Security Analyst',
   location: 'Bengaluru, India',
   availability: 'Seeking an internship or entry-level blue team role',
-  degree: 'B.Tech CSE (Cybersecurity)',
+  degree: 'B.Tech. Computer Science & Engineering (Cybersecurity)',
   university: 'Alliance University, Bengaluru',
-  period: '2023–2027',
+  period: 'Aug 2023 – Jul 2027',
   cgpa: '8.2',
   bioLead:
     'I focus on blue team defense: watching what happens across endpoints and networks, turning noisy logs into clear signals, and investigating suspicious behavior methodically.',
   bioBody:
-    'Currently pursuing a B.Tech in Computer Science and Engineering (Cybersecurity) at Alliance University, Bengaluru (2023–2027, CGPA 8.2). My interests center on security monitoring, threat detection, log analysis, incident response, and application security fundamentals. I enjoy building practical Python tooling that connects Windows telemetry, threat intelligence lookups, and structured triage workflows.',
+    'Cybersecurity undergraduate at Alliance University, Bengaluru (Aug 2023 – Jul 2027, CGPA 8.2) with hands-on practice in security monitoring, threat detection, vulnerability analysis, and security automation. I also maintain strong foundational knowledge of application security (OWASP Top 10, HTTP/HTTPS, REST APIs, and authentication). My goal is to contribute in an internship or entry-level blue team role.',
   focusAreas: [
     'Security monitoring',
     'Threat detection',
@@ -95,6 +108,25 @@ export const PROFILE = {
   resumePath: `${import.meta.env.BASE_URL}Manoj_Kumar_Cybersecurity_Application_Security_Resume.pdf`,
   resumeFilename: 'Manoj_Kumar_Cybersecurity_Application_Security_Resume.pdf',
 } as const;
+
+export const EDUCATION: EducationItem[] = [
+  {
+    id: 'alliance-univ',
+    institution: 'Alliance University',
+    location: 'Bengaluru, India',
+    credential: 'B.Tech. Computer Science & Engineering (Cybersecurity)',
+    period: 'Aug 2023 – Jul 2027',
+    score: 'CGPA: 8.2',
+  },
+  {
+    id: 'nri-junior',
+    institution: 'NRI Junior College',
+    location: 'Guntur, India',
+    credential: '12th Grade (MPC)',
+    period: 'Jul 2021 – May 2023',
+    score: '84.3%',
+  },
+];
 
 export const NAV_ITEMS: NavItem[] = [
   { id: 'hero', label: 'Home', shortCode: '00' },
@@ -147,7 +179,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: 'app-sec',
     title: 'Application security',
     code: 'APP // 04',
-    description: 'Understanding web attack classes and core authentication and API protections.',
+    description: 'Foundational knowledge of web attack classes, authentication, and REST API security.',
     skills: [
       'OWASP Top 10 fundamentals',
       'SQL injection',
@@ -178,7 +210,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     title: 'Programming',
     code: 'DEV // 06',
     description: 'Scripting, lightweight web dashboards, data querying, and version control.',
-    skills: ['Python', 'SQL', 'Bash', 'Flask', 'HTML', 'CSS', 'Git'],
+    skills: ['Python', 'SQL', 'Bash', 'Flask', 'HTML', 'CSS', 'Git', 'GitHub'],
   },
 ];
 
@@ -187,17 +219,18 @@ export const PROJECTS: ProjectItem[] = [
     id: 'soc-analyst-assistant',
     title: 'AI-Powered SOC Analyst Assistant',
     category: 'Featured Case Study · Blue Team Tooling',
+    period: 'Mar 2026 – May 2026',
     status: 'Completed',
     featured: true,
     summary:
-      'Processes Windows Security Event Logs, detects brute-force patterns, checks suspicious source IPs on VirusTotal and AbuseIPDB, and produces LLM-assisted summaries and downloadable PDF reports.',
+      'Processes Windows Security Event Logs, detects brute-force patterns with real-time alerts, enriches suspicious IPs using VirusTotal and AbuseIPDB, and automates incident write-ups with Groq LLM summaries and one-click PDF reports.',
     highlights: [
-      'Parses Windows Security Event Logs to identify repeated failed logons and subsequent successes',
-      'Enriches flagged IP addresses with VirusTotal and AbuseIPDB threat intelligence checks',
-      'Stores investigation records locally in SQLite for structured review',
-      'Generates readable analyst summaries via Groq and exports structured PDF incident reports',
+      'Processes Windows Event Logs and raises real-time alerts for suspicious authentication activity',
+      'Integrates VirusTotal and AbuseIPDB APIs for IOC enrichment and reputation analysis',
+      'Implements brute-force detection logic and LLM-based attack classification with response guidance',
+      'Stores investigation history locally in SQLite with one-click PDF report generation',
     ],
-    stack: ['Python', 'Flask', 'Groq', 'SQLite'],
+    stack: ['Python', 'Flask', 'Groq AI', 'SQLite', 'VirusTotal', 'AbuseIPDB'],
     githubUrl: 'https://github.com/manojcyber-sec/SOC-Analyst-Assistant',
     caseStudy: {
       problem:
@@ -205,43 +238,45 @@ export const PROJECTS: ProjectItem[] = [
       pipeline: [
         {
           step: '01',
-          title: 'Ingest Windows Event Logs',
-          detail: 'Reads uploaded Windows Security Event Log entries through a Flask interface and isolates authentication events.',
+          title: 'Ingest Windows Logs',
+          detail: 'Reads Windows Security Event Log entries via Flask and isolates authentication events for review.',
         },
         {
           step: '02',
-          title: 'Detect brute-force activity',
-          detail: 'Flags clusters of failed logon attempts (Event ID 4625) and surfaces matching successful logons (Event ID 4624) for priority review.',
+          title: 'Detect Brute Force',
+          detail: 'Flags clusters of failed logons (Event ID 4625) and correlates subsequent successful logons (Event ID 4624).',
         },
         {
           step: '03',
-          title: 'Enrich source IPs',
-          detail: 'Queries VirusTotal and AbuseIPDB for observed external IPs to attach reputation context before escalation.',
+          title: 'Enrich Source IPs',
+          detail: 'Queries VirusTotal and AbuseIPDB APIs for observed external IPs to attach reputation and threat context.',
         },
         {
           step: '04',
-          title: 'Summarize & export report',
-          detail: 'Persists findings in SQLite, creates an LLM triage summary using Groq, and outputs a shareable PDF report.',
+          title: 'Summarize & Export PDF',
+          detail: 'Saves findings in SQLite, generates Groq AI triage summaries and response actions, and exports a PDF report.',
         },
       ],
       outcome:
-        'Combines event parsing, detection logic, external threat intelligence lookups, and structured reporting into one local Flask workflow designed for blue team learning and demonstration.',
+        'Combines event parsing, brute-force detection, external threat intelligence lookups, and one-click PDF reporting inside one cohesive Flask workflow built for blue team learning and demonstration.',
     },
   },
   {
     id: 'ransomware-detection',
-    title: 'Ransomware Detection and Response',
+    title: 'AI-Powered Early Ransomware Detection & Response Platform',
     category: '4-Member Demonstration Project',
+    period: 'Jan 2026 – Mar 2026',
     status: 'Demonstration',
     summary:
-      'A 4-member demonstration project exploring ransomware detection and automated containment responses on endpoints.',
+      'A 4-member demonstration project identifying suspicious file-encryption and process behavior, paired with automated endpoint containment routines.',
     roleNote:
-      'My primary contribution was the prevention engine: honeypot files, process termination, backup and quarantine, and network isolation.',
+      'My primary contribution was the prevention engine: honeypot bait files, malicious process termination, file backup and quarantine, and network isolation.',
     highlights: [
-      'Honeypot decoy files monitored to catch unauthorized modification quickly',
-      'Process termination routines to halt suspected encrypting activity',
-      'Backup and quarantine workflow to preserve files and isolate artifacts',
-      'Network isolation controls to limit lateral spread during an alert',
+      'Honeypot bait files designed to trigger early detection of ransomware-like modification',
+      'Automated malicious process termination to halt suspected encryption activity',
+      'File backup and quarantine routines to preserve artifacts and limit damage',
+      'Network isolation controls to reduce the risk of lateral spread during an alert',
+      'Random Forest detection concepts applied to separate suspicious and normal process behavior',
     ],
     stack: ['Python', 'Flask', 'Random Forest', 'psutil'],
     githubUrl: 'https://github.com/manojcyber-sec/AI_Ransomware_Platform',
@@ -250,14 +285,15 @@ export const PROJECTS: ProjectItem[] = [
     id: 'keylogger-detection',
     title: 'Keylogger Detection System',
     category: 'Endpoint Monitoring Tool',
+    period: 'Nov 2025',
     status: 'Completed',
     summary:
-      'Monitors running system processes for keylogger indicators using keyword matching, whitelisting controls, and a web interface for alerts.',
+      'Real-time process monitoring system that identifies potential keylogger behavior using process analysis, keyword matching, whitelisting, and a Flask alert dashboard.',
     highlights: [
-      'Live process monitoring powered by psutil',
-      'Keyword matching to surface suspicious process names and command patterns',
-      'Whitelisting support to suppress known-good software',
-      'Flask web view to display active detection alerts',
+      'Real-time process inspection built with psutil',
+      'Process filtering and keyword matching to flag suspicious activity',
+      'Whitelisting controls to suppress known-good applications',
+      'Flask-based dashboard displaying live monitoring status and security alerts',
     ],
     stack: ['Python', 'psutil', 'Flask'],
     githubUrl: 'https://github.com/manojcyber-sec/keylogger-detection-tool',
@@ -266,11 +302,13 @@ export const PROJECTS: ProjectItem[] = [
     id: 'agentic-dfir-platform',
     title: 'Agentic Digital Forensics and Incident Response Platform',
     category: '4-Member Capstone Project',
+    period: 'Ongoing',
     status: 'In Progress',
     summary:
-      'An ongoing 4-member capstone project focused on digital forensics and incident response workflows. Repository link will be shared when ready.',
+      'An active 4-member academic capstone exploring digital forensics and incident response workflows. Repository link will be published when ready.',
     highlights: [
       'Collaborative 4-member academic capstone',
+      'Focused on structured digital forensics and incident response workflows',
       'Currently in active development',
     ],
     stack: ['DFIR', 'Incident Response', 'Capstone'],
@@ -285,10 +323,12 @@ export const TRAINING_ITEMS: TrainingItem[] = [
     status: 'Active',
     category: 'Lab',
     details: [
-      'Configured Kali Linux and Windows 10 lab machines for defensive exercises',
+      'Configured Kali Linux and Windows 10 virtual machines for defensive security exercises',
       'Integrated Sysmon with Windows Event Logs to improve endpoint visibility',
-      'Forwarded telemetry into Splunk for basic search and log analysis practice',
+      'Forwarded telemetry into Splunk for basic search, alerting, and log analysis practice',
     ],
+    linkUrl: 'https://github.com/manojcyber-sec/soc-homelab',
+    linkLabel: 'View soc-homelab repo',
   },
   {
     id: 'tryhackme',
@@ -314,13 +354,13 @@ export const TRAINING_ITEMS: TrainingItem[] = [
   },
   {
     id: 'sih-2025',
-    title: 'Smart India Hackathon 2025',
-    organization: 'SIH 2025',
+    title: 'Smart India Hackathon (SIH) 2025',
+    organization: 'Alliance University, Bengaluru',
     period: '2025',
     status: 'Participant',
     category: 'Hackathon',
     details: [
-      'Participated in Smart India Hackathon 2025, collaborating in a team environment to solve a scoped problem statement',
+      'Collaborated in a 5-member team to design a digital learning platform for rural schools',
     ],
   },
 ];
@@ -334,7 +374,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
   },
   {
     id: 'ms-sc-900',
-    title: 'Microsoft SC-900',
+    title: 'Microsoft Certified: Security, Compliance, and Identity Fundamentals (SC-900)',
     issuer: 'Microsoft',
     focus: 'Security, Compliance & Identity',
   },
@@ -379,55 +419,55 @@ export const TERMINAL_TRIAGE_LINES: TerminalLine[] = [
     id: 't1',
     text: '$ python analyze_logs.py --source security_sample.evtx',
     tone: 'prompt',
-    delayMs: 260,
+    delayMs: 240,
   },
   {
     id: 't2',
     text: '[INFO] Parsing Windows Security Event Log stream...',
     tone: 'muted',
-    delayMs: 320,
+    delayMs: 300,
   },
   {
     id: 't3',
     text: '[4625] Failed logon  | acct: admin | src: 203.0.113.42 | sub: 0xC000006A',
     tone: 'alert',
-    delayMs: 210,
+    delayMs: 200,
   },
   {
     id: 't4',
     text: '[4625] Failed logon  | acct: admin | src: 203.0.113.42 | sub: 0xC000006A',
     tone: 'alert',
-    delayMs: 180,
+    delayMs: 170,
   },
   {
     id: 't5',
     text: '[4625] Failed logon  | acct: admin | src: 203.0.113.42 | repeated pattern',
     tone: 'alert',
-    delayMs: 200,
+    delayMs: 190,
   },
   {
     id: 't6',
     text: '[4624] Success logon | acct: admin | src: 203.0.113.42 | LogonType: 10',
     tone: 'alert',
-    delayMs: 280,
+    delayMs: 260,
   },
   {
     id: 't7',
     text: '[RULE] Possible brute-force followed by logon (MITRE T1110)',
     tone: 'accent',
-    delayMs: 300,
+    delayMs: 280,
   },
   {
     id: 't8',
     text: '[TI]   Checking 203.0.113.42 on VirusTotal & AbuseIPDB...',
     tone: 'info',
-    delayMs: 340,
+    delayMs: 320,
   },
   {
     id: 't9',
-    text: '[OUT]  Triage note saved -> sqlite://cases | pdf report queued',
+    text: '[OUT]  Triage note saved -> sqlite://cases | pdf report ready',
     tone: 'accent',
-    delayMs: 260,
+    delayMs: 240,
   },
 ];
 
@@ -439,6 +479,7 @@ export const SIMULATION_STEPS: SimulationStep[] = [
   {
     id: 'failed-logins',
     stage: 'STEP 01',
+    shortLabel: 'Event Logs',
     label: 'Failed Logins',
     actor: 'Windows Security Log',
     detail:
@@ -449,8 +490,9 @@ export const SIMULATION_STEPS: SimulationStep[] = [
   {
     id: 'alert',
     stage: 'STEP 02',
+    shortLabel: 'Detection',
     label: 'Alert Triggered',
-    actor: 'Detection Logic',
+    actor: 'Brute-Force Rule',
     detail:
       'The parser groups failed attempts against a subsequent Event ID 4624 logon from the same IP and raises a high-priority brute-force alert.',
     logSnippet: 'ALERT [T1110] Repeated 4625 followed by 4624 -> SourceIP=203.0.113.42',
@@ -459,21 +501,23 @@ export const SIMULATION_STEPS: SimulationStep[] = [
   {
     id: 'triage',
     stage: 'STEP 03',
+    shortLabel: 'Enrichment',
     label: 'Automated Triage',
-    actor: 'Threat Intel & Context',
+    actor: 'VirusTotal & AbuseIPDB',
     detail:
-      'The flagged IP is queried against VirusTotal and AbuseIPDB, then recorded in SQLite alongside structured event context.',
+      'The flagged IP is queried against VirusTotal and AbuseIPDB for reputation context, then stored in SQLite for structured review.',
     logSnippet: 'ENRICH VirusTotal + AbuseIPDB lookup complete -> saved to SQLite',
     tone: 'accent',
   },
   {
     id: 'report',
     stage: 'STEP 04',
+    shortLabel: 'PDF Report',
     label: 'Summary & Report',
-    actor: 'Groq + PDF Export',
+    actor: 'Groq AI + PDF Export',
     detail:
-      'An LLM-assisted analyst summary explains the timeline and recommended defensive checks, then exports a clean PDF incident report.',
-    logSnippet: 'EXPORT summary generated (Groq) -> incident_report.pdf ready',
+      'An LLM-assisted analyst summary outlines the timeline and recommended response actions, then exports a one-click PDF incident report.',
+    logSnippet: 'EXPORT summary generated (Groq AI) -> incident_report.pdf ready',
     tone: 'accent',
   },
 ];

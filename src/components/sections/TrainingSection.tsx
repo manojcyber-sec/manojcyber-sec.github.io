@@ -1,7 +1,9 @@
 import { motion } from 'framer-motion';
-import { Server, Flag, Briefcase, Trophy } from 'lucide-react';
+import { Server, Flag, Briefcase, Trophy, ArrowUpRight } from 'lucide-react';
 import { TRAINING_ITEMS } from '../../data/portfolio';
+import { GithubIcon } from '../ui/BrandIcons';
 import { SectionHeading } from '../ui/SectionHeading';
+import { SpotlightCard } from '../ui/SpotlightCard';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
 const CATEGORY_ICONS = {
@@ -43,7 +45,7 @@ export function TrainingSection() {
               {TRAINING_ITEMS.map((item, idx) => {
                 const Icon = CATEGORY_ICONS[item.category];
                 return (
-                  <motion.article
+                  <motion.div
                     key={item.id}
                     initial={prefersReduced ? false : { opacity: 0, x: 14 }}
                     whileInView={{ opacity: 1, x: 0 }}
@@ -62,10 +64,10 @@ export function TrainingSection() {
                       <Icon className="h-4 w-4" />
                     </span>
 
-                    <div className="surface-card rounded-2xl p-6">
+                    <SpotlightCard as="article" className="p-6">
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
-                          <div className="flex items-center gap-2 sm:hidden mb-2">
+                          <div className="mb-2 flex items-center gap-2 sm:hidden">
                             <Icon className="h-4 w-4 text-[#39ff88]" aria-hidden="true" />
                             <span className="font-mono text-[10px] tracking-wider text-[#39ff88] uppercase">
                               {item.category}
@@ -96,8 +98,23 @@ export function TrainingSection() {
                           </li>
                         ))}
                       </ul>
-                    </div>
-                  </motion.article>
+
+                      {item.linkUrl && (
+                        <div className="mt-4 pt-2">
+                          <a
+                            href={item.linkUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 font-mono text-xs text-[#39ff88] transition hover:text-[#7affb0]"
+                          >
+                            <GithubIcon className="h-3.5 w-3.5" />
+                            {item.linkLabel ?? 'View repository'}
+                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </a>
+                        </div>
+                      )}
+                    </SpotlightCard>
+                  </motion.div>
                 );
               })}
             </div>
