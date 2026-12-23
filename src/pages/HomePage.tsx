@@ -86,6 +86,31 @@ export function HomePage() {
                 <span className="text-[#39ff88]">{PROFILE.role}</span>
               </motion.div>
 
+              {/* Circular profile portrait seamlessly blended into dark site backdrop */}
+              <motion.div
+                initial={prefersReduced ? false : { opacity: 0, scale: 0.94, y: 10 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
+                className="mb-5 flex items-center"
+              >
+                <div className="relative h-24 w-24 rounded-full p-[3px] ring-1 ring-[#39ff88]/30 shadow-[0_0_28px_-8px_rgba(57,255,136,0.38)] sm:h-28 sm:w-28">
+                  <div className="h-full w-full overflow-hidden rounded-full border border-[#39ff88]/45 bg-[#050807]">
+                    <img
+                      src={`${import.meta.env.BASE_URL}profile-avatar.webp`}
+                      alt={PROFILE.name}
+                      width={112}
+                      height={112}
+                      decoding="async"
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-1 bottom-1 h-3.5 w-3.5 rounded-full border-2 border-[#050807] bg-[#39ff88] glow-dot-accent"
+                  />
+                </div>
+              </motion.div>
+
               <motion.h1
                 initial={prefersReduced ? false : { opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
