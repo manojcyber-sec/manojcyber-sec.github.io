@@ -139,6 +139,17 @@ export function CommandPalette({ open, onClose, onReplaySimulation }: CommandPal
         },
       },
       {
+        id: 'action-whatsapp',
+        group: 'Actions',
+        label: 'Message on WhatsApp',
+        hint: PROFILE.phone,
+        icon: ExternalLink,
+        action: () => {
+          window.open(PROFILE.whatsappUrl, '_blank', 'noopener,noreferrer');
+          onClose();
+        },
+      },
+      {
         id: 'action-copy-phone',
         group: 'Actions',
         label: copied === 'phone' ? 'Phone Number Copied!' : 'Copy Mobile Number',

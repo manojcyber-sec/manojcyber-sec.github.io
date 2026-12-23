@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Mail, Phone, Download, Copy, Check, ArrowUpRight, MapPin } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
-import { GithubIcon, LinkedinIcon } from '../components/ui/BrandIcons';
+import { GithubIcon, LinkedinIcon, WhatsAppIcon } from '../components/ui/BrandIcons';
 import { PageHeader } from '../components/ui/PageHeader';
 import { SpotlightCard } from '../components/ui/SpotlightCard';
 
@@ -52,17 +52,27 @@ export function ContactPage() {
 
           <div className="flex flex-wrap gap-3">
             <a
-              href={`mailto:${PROFILE.email}`}
+              href={PROFILE.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#39ff88] px-5 py-3 font-mono text-xs font-semibold text-[#050807] transition hover:bg-[#5cff9d] glow-box-accent sm:flex-none"
             >
-              <Mail className="h-4 w-4" aria-hidden="true" />
-              Send an Email
+              <WhatsAppIcon className="h-4 w-4" />
+              WhatsApp Me
+            </a>
+
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-[#39ff88]/30 bg-[#0c1410] px-5 py-3 font-mono text-xs font-medium text-[#d7ffe6] transition hover:border-[#39ff88] hover:text-[#39ff88] sm:flex-none"
+            >
+              <Mail className="h-4 w-4 text-[#39ff88]" aria-hidden="true" />
+              Send Email
             </a>
 
             <a
               href={PROFILE.resumePath}
               download={PROFILE.resumeFilename}
-              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-[#39ff88]/30 bg-[#0c1410] px-5 py-3 font-mono text-xs font-medium text-[#d7ffe6] transition hover:border-[#39ff88] hover:text-[#39ff88] sm:flex-none"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#39ff88]/22 bg-[#0c1410] px-5 py-3 font-mono text-xs font-medium text-[#d7ffe6] transition hover:border-[#39ff88] hover:text-[#39ff88] sm:w-auto"
             >
               <Download className="h-4 w-4 text-[#39ff88]" aria-hidden="true" />
               Download Resume
@@ -151,6 +161,35 @@ export function ContactPage() {
                   </>
                 )}
               </button>
+            </div>
+          </SpotlightCard>
+
+          {/* WhatsApp Card */}
+          <SpotlightCard
+            as="a"
+            href={PROFILE.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block border-[#39ff88]/28 p-5 sm:p-6"
+          >
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex min-w-0 flex-1 items-center gap-4">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#39ff88]/30 bg-[#39ff88]/10 text-[#39ff88]">
+                  <WhatsAppIcon className="h-5 w-5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="font-mono text-[11px] tracking-wider text-[#39ff88] uppercase">
+                    WhatsApp
+                  </p>
+                  <p className="mt-0.5 truncate font-mono text-[13px] text-[#d7ffe6] transition group-hover:text-[#39ff88] sm:text-sm">
+                    Message me directly · {PROFILE.phone}
+                  </p>
+                </div>
+              </div>
+              <ArrowUpRight
+                className="h-4.5 w-4.5 shrink-0 text-[#39ff88] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
             </div>
           </SpotlightCard>
 

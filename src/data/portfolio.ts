@@ -107,6 +107,8 @@ export const PROFILE = {
   email: 'manojkumar.badige2232@gmail.com',
   phone: '+91 76010 44138',
   phoneHref: 'tel:+917601044138',
+  whatsappUrl:
+    'https://wa.me/917601044138?text=Hi%20Manoj%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect.',
   linkedinUrl: 'https://linkedin.com/in/manojkumarbadige',
   githubUrl: 'https://github.com/manojcyber-sec',
   resumePath: `${import.meta.env.BASE_URL}Manoj_Kumar_Cybersecurity_Application_Security_Resume.pdf`,
@@ -240,6 +242,27 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: 'https://github.com/manojcyber-sec/React-Frontend',
   },
   {
+    id: 'ransomware-detection',
+    title: 'AI-Powered Early Ransomware Detection & Response Platform',
+    category: '4-Member Demonstration Project · ML & Prevention',
+    period: 'Jan 2026 – Mar 2026',
+    status: 'Demonstration',
+    summary:
+      'Monitors system activity, extracts behavioral features (entropy, CPU, file rename, and encryption keywords), classifies risk with Random Forest into Normal, Suspicious, High Risk, and Ransomware, streams real-time Socket.IO alerts to a Flask dashboard, and triggers automated endpoint containment.',
+    roleNote:
+      'My primary contribution was the prevention engine: honeypot bait files, malicious process termination, file backup and quarantine, and network isolation.',
+    highlights: [
+      'Behavioral feature extraction across file entropy, CPU usage, rename bursts, and encryption-related keywords',
+      'Random Forest classifier producing risk probability across Normal, Suspicious, High Risk, and Ransomware tiers',
+      'Real-time Flask + Socket.IO dashboard for critical-threat monitoring and alert visibility',
+      'Honeypot bait files designed to trigger early detection of ransomware-like file modification',
+      'Automated containment actions: high-risk process termination, protected-folder access restriction, file backup & quarantine, and network isolation',
+      'Includes data collection and model training scripts (data_collector.py, train_models.py, ai_engine.py, app.py)',
+    ],
+    stack: ['Python', 'Flask', 'Random Forest', 'Socket.IO', 'psutil'],
+    githubUrl: 'https://github.com/manojcyber-sec/AI_Ransomware_Platform',
+  },
+  {
     id: 'soc-analyst-assistant',
     title: 'AI-Powered SOC Analyst Assistant',
     category: 'Featured Case Study · Blue Team Tooling',
@@ -284,26 +307,6 @@ export const PROJECTS: ProjectItem[] = [
       outcome:
         'Combines event parsing, brute-force detection, external threat intelligence lookups, and one-click PDF reporting inside one cohesive Flask workflow built for blue team learning and demonstration.',
     },
-  },
-  {
-    id: 'ransomware-detection',
-    title: 'AI-Powered Early Ransomware Detection & Response Platform',
-    category: '4-Member Demonstration Project',
-    period: 'Jan 2026 – Mar 2026',
-    status: 'Demonstration',
-    summary:
-      'A 4-member demonstration project identifying suspicious file-encryption and process behavior, paired with automated endpoint containment routines.',
-    roleNote:
-      'My primary contribution was the prevention engine: honeypot bait files, malicious process termination, file backup and quarantine, and network isolation.',
-    highlights: [
-      'Honeypot bait files designed to trigger early detection of ransomware-like modification',
-      'Automated malicious process termination to halt suspected encryption activity',
-      'File backup and quarantine routines to preserve artifacts and limit damage',
-      'Network isolation controls to reduce the risk of lateral spread during an alert',
-      'Random Forest detection concepts applied to separate suspicious and normal process behavior',
-    ],
-    stack: ['Python', 'Flask', 'Random Forest', 'psutil'],
-    githubUrl: 'https://github.com/manojcyber-sec/AI_Ransomware_Platform',
   },
   {
     id: 'keylogger-detection',

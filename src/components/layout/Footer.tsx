@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Mail, Phone, ShieldCheck } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from '../ui/BrandIcons';
+import { GithubIcon, LinkedinIcon, WhatsAppIcon } from '../ui/BrandIcons';
 import { NAV_ITEMS, PROFILE } from '../../data/portfolio';
 
 export function Footer() {
@@ -46,6 +46,15 @@ export function Footer() {
               className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#39ff88]/18 bg-[#0c1410] text-[#8fb89f] transition hover:border-[#39ff88]/50 hover:text-[#39ff88]"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href={PROFILE.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Message on WhatsApp"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#39ff88]/18 bg-[#0c1410] text-[#8fb89f] transition hover:border-[#39ff88]/50 hover:text-[#39ff88]"
+            >
+              <WhatsAppIcon className="h-4 w-4" />
             </a>
             <a
               href={PROFILE.linkedinUrl}

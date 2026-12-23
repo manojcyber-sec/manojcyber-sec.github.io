@@ -28,14 +28,17 @@ export function ProjectsPage() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   const liveProject = PROJECTS.find((p) => p.status === 'Live');
+  const secondProject = PROJECTS.find((p) => p.id === 'ransomware-detection');
   const featured = PROJECTS.find((p) => p.featured);
+
   const filtered = PROJECTS.filter((p) => {
-    if (filter === 'All') return !p.featured && p.id !== liveProject?.id;
+    if (filter === 'All') {
+      return p.id !== liveProject?.id && p.id !== secondProject?.id && !p.featured;
+    }
     return p.status === filter;
   });
 
-  const showLiveBanner = filter === 'All' && liveProject;
-  const showFeaturedBanner = filter === 'All' && featured;
+  const showTopShowcase = filter === 'All';
 
   return (
     <div className="mx-auto max-w-6xl px-4 pt-24 pb-16 sm:px-6 sm:pt-28 sm:pb-24 lg:px-8">
@@ -43,7 +46,7 @@ export function ProjectsPage() {
         index="03"
         eyebrow="Projects & Case Studies"
         title="Live web apps & defensive security builds"
-        description="Deployed frontend engineering alongside hands-on cybersecurity tools for log analysis, threat enrichment, and endpoint defense."
+        description="Deployed frontend engineering alongside hands-on cybersecurity tools for ransomware prevention, log analysis, threat enrichment, and endpoint defense."
       />
 
       {/* Filter Bar */}
@@ -80,8 +83,8 @@ export function ProjectsPage() {
         })}
       </div>
 
-      {/* First Live Project Spotlight (Fuztik) */}
-      {showLiveBanner && (
+      {/* #1 Project: First Live Project (Fuztik) */}
+      {showTopShowcase && liveProject && (
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -94,7 +97,7 @@ export function ProjectsPage() {
                 <div className="flex flex-wrap items-center gap-2.5">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-[#39ff88]/40 bg-[#39ff88]/14 px-2.5 py-1 font-mono text-[11px] font-medium text-[#39ff88]">
                     <span className="h-2 w-2 rounded-full bg-[#39ff88] glow-dot-accent animate-status-pulse" />
-                    First Live Project
+                    01 · First Live Project
                   </span>
                   <span className="font-mono text-xs text-[#8fb89f]">{liveProject.category}</span>
                 </div>
@@ -163,21 +166,101 @@ export function ProjectsPage() {
         </motion.div>
       )}
 
-      {/* Featured Cybersecurity Case Study Spotlight */}
-      {showFeaturedBanner && (
+      {/* #2 Project: AI-Powered Early Ransomware Detection & Response Platform */}
+      {showTopShowcase && secondProject && (
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.38, delay: prefersReduced ? 0 : 0.05 }}
           className="mt-6"
         >
-          <SpotlightCard className="border-[#39ff88]/26 p-6 sm:p-8 lg:p-9">
+          <SpotlightCard className="border-[#39ff88]/28 p-6 sm:p-8 lg:p-9">
+            <div className="grid items-center gap-8 lg:grid-cols-12">
+              <div className="min-w-0 lg:col-span-8">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#39ff88]/32 bg-[#39ff88]/10 px-2.5 py-1 font-mono text-[11px] font-medium text-[#39ff88]">
+                    <Users className="h-3 w-3" aria-hidden="true" />
+                    02 · {secondProject.status}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#8fb89f]">
+                    <Calendar className="h-3.5 w-3.5 text-[#39ff88]/80" aria-hidden="true" />
+                    {secondProject.period}
+                  </span>
+                </div>
+
+                <h2 className="mt-4 font-display text-2xl font-bold leading-[1.18] tracking-tight text-[#d7ffe6] sm:text-3xl">
+                  {secondProject.title}
+                </h2>
+
+                <p className="mt-3 max-w-2xl text-[15px] leading-[1.68] text-[#8fb89f] sm:text-base">
+                  {secondProject.summary}
+                </p>
+
+                {secondProject.roleNote && (
+                  <div className="mt-4 max-w-2xl rounded-xl border border-[#39ff88]/18 bg-[#050807]/85 p-3.5">
+                    <p className="font-mono text-[11px] tracking-wider text-[#39ff88] uppercase">
+                      My Primary Contribution
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-[#d7ffe6]/90">
+                      {secondProject.roleNote}
+                    </p>
+                  </div>
+                )}
+
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {secondProject.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-lg border border-[#39ff88]/22 bg-[#050807] px-2.5 py-1 font-mono text-xs text-[#39ff88]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:flex-col">
+                {secondProject.githubUrl && (
+                  <a
+                    href={secondProject.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#39ff88] px-5 py-3 font-mono text-xs font-semibold text-[#050807] transition hover:bg-[#5cff9d]"
+                  >
+                    <GithubIcon className="h-4 w-4" />
+                    View on GitHub
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(secondProject)}
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#39ff88]/25 bg-[#050807] px-5 py-3 font-mono text-xs text-[#d7ffe6] transition hover:border-[#39ff88]/55 hover:text-[#39ff88]"
+                >
+                  Inspect Full Details
+                  <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </SpotlightCard>
+        </motion.div>
+      )}
+
+      {/* #3 Featured Cybersecurity Case Study Spotlight */}
+      {showTopShowcase && featured && (
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: prefersReduced ? 0 : 0.08 }}
+          className="mt-6"
+        >
+          <SpotlightCard className="border-[#39ff88]/24 p-6 sm:p-8 lg:p-9">
             <div className="grid items-center gap-8 lg:grid-cols-12">
               <div className="min-w-0 lg:col-span-8">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-[#39ff88]/35 bg-[#39ff88]/12 px-2.5 py-1 font-mono text-[11px] font-medium text-[#39ff88]">
                     <Layers className="h-3 w-3" aria-hidden="true" />
-                    Featured Case Study
+                    03 · Featured Case Study
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#8fb89f]">
                     <Calendar className="h-3.5 w-3.5 text-[#39ff88]/80" aria-hidden="true" />
@@ -234,8 +317,8 @@ export function ProjectsPage() {
         </motion.div>
       )}
 
-      {/* Project Grid */}
-      <div className="mt-8 grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {/* Remaining Project Grid (or Filtered View) */}
+      <div className="mt-8 grid gap-5 sm:gap-6 md:grid-cols-2">
         {filtered.map((project, idx) => {
           const isInProgress = project.status === 'In Progress';
           const isLive = project.status === 'Live';
