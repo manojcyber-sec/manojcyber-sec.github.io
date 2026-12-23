@@ -35,7 +35,7 @@ export function CommandPalette({ open, onClose, onReplaySimulation }: CommandPal
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<'email' | 'phone' | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   const items: CommandItem[] = useMemo(() => {
@@ -91,7 +91,23 @@ export function CommandPalette({ open, onClose, onReplaySimulation }: CommandPal
       });
     }
 
+    const liveFuztik = PROJECTS.find((p) => p.liveUrl);
     const actionItems: CommandItem[] = [
+      ...(liveFuztik?.liveUrl
+        ? [
+            {
+              id: 'action-live-fuztik',
+              group: 'Actions' as const,
+              label: 'Open Fuztik Live Demo',
+              hint: 'Live',
+              icon: ExternalLink,
+              action: () => {
+                window.open(liveFuztik.liveUrl, '_blank', 'noopener,noreferrer');
+                onClose();
+              },
+            },
+          ]
+        : []),
       {
         id: 'action-replay',
         group: 'Actions',
@@ -106,15 +122,34 @@ export function CommandPalette({ open, onClose, onReplaySimulation }: CommandPal
       {
         id: 'action-copy-email',
         group: 'Actions',
-        label: copied ? 'Email Copied!' : 'Copy Email Address',
+        label: copied === 'email' ? 'Email Copied!' : 'Copy Email Address',
         hint: PROFILE.email,
-        icon: copied ? Check : Copy,
+        icon: copied === 'email' ? Check : Copy,
         action: async () => {
           try {
             await navigator.clipboard.writeText(PROFILE.email);
-            setCopied(true);
+            setCopied('email');
             window.setTimeout(() => {
-              setCopied(false);
+              setCopied(null);
+              onClose();
+            }, 650);
+          } catch {
+            onClose();
+          }
+        },
+      },
+      {
+        id: 'action-copy-phone',
+        group: 'Actions',
+        label: copied === 'phone' ? 'Phone Number Copied!' : 'Copy Mobile Number',
+        hint: PROFILE.phone,
+        icon: copied === 'phone' ? Check : Copy,
+        action: async () => {
+          try {
+            await navigator.clipboard.writeText(PROFILE.phone);
+            setCopied('phone');
+            window.setTimeout(() => {
+              setCopied(null);
               onClose();
             }, 650);
           } catch {

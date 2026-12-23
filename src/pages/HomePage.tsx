@@ -38,7 +38,7 @@ const DIRECTORY_LINKS = [
     path: '/projects',
     code: '03',
     title: 'Projects & Case Study',
-    desc: 'All 4 security projects, filters, role notes, and interactive attack-to-detection flow.',
+    desc: 'Live Fuztik storefront, 4 security projects, filters, role notes, and interactive attack-to-detection flow.',
     icon: FolderGit2,
   },
   {
@@ -238,7 +238,7 @@ export function HomePage() {
                     to="/projects"
                     className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#39ff88]/25 bg-[#050807] px-5 py-3 font-mono text-xs text-[#d7ffe6] transition hover:border-[#39ff88]/55 hover:text-[#39ff88] sm:w-auto lg:w-full"
                   >
-                    View All 4 Projects
+                    View All {PROJECTS.length} Projects
                   </Link>
                 </div>
               </div>

@@ -1,20 +1,20 @@
 import { useState } from 'react';
-import { Mail, Download, Copy, Check, ArrowUpRight, MapPin } from 'lucide-react';
+import { Mail, Phone, Download, Copy, Check, ArrowUpRight, MapPin } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import { GithubIcon, LinkedinIcon } from '../components/ui/BrandIcons';
 import { PageHeader } from '../components/ui/PageHeader';
 import { SpotlightCard } from '../components/ui/SpotlightCard';
 
 export function ContactPage() {
-  const [copied, setCopied] = useState(false);
+  const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
 
-  const handleCopyEmail = async () => {
+  const handleCopy = async (field: 'email' | 'phone', value: string) => {
     try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
+      await navigator.clipboard.writeText(value);
+      setCopiedField(field);
+      window.setTimeout(() => setCopiedField(null), 2200);
     } catch {
-      setCopied(false);
+      setCopiedField(null);
     }
   };
 
@@ -94,11 +94,52 @@ export function ContactPage() {
 
               <button
                 type="button"
-                onClick={handleCopyEmail}
+                onClick={() => handleCopy('email', PROFILE.email)}
                 aria-label="Copy email address"
                 className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl border border-[#39ff88]/25 bg-[#050807] px-3.5 py-2 font-mono text-xs text-[#d7ffe6] transition hover:border-[#39ff88] hover:text-[#39ff88]"
               >
-                {copied ? (
+                {copiedField === 'email' ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-[#39ff88]" aria-hidden="true" />
+                    Copied
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                    Copy
+                  </>
+                )}
+              </button>
+            </div>
+          </SpotlightCard>
+
+          {/* Phone Card */}
+          <SpotlightCard className="p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="flex min-w-0 flex-1 items-center gap-4">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#39ff88]/25 bg-[#050807] text-[#39ff88]">
+                  <Phone className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="font-mono text-[11px] tracking-wider text-[#8fb89f] uppercase">
+                    Mobile
+                  </p>
+                  <a
+                    href={PROFILE.phoneHref}
+                    className="mt-0.5 block truncate font-mono text-[13px] text-[#d7ffe6] transition hover:text-[#39ff88] sm:text-sm"
+                  >
+                    {PROFILE.phone}
+                  </a>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => handleCopy('phone', PROFILE.phone)}
+                aria-label="Copy mobile number"
+                className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl border border-[#39ff88]/25 bg-[#050807] px-3.5 py-2 font-mono text-xs text-[#d7ffe6] transition hover:border-[#39ff88] hover:text-[#39ff88]"
+              >
+                {copiedField === 'phone' ? (
                   <>
                     <Check className="h-3.5 w-3.5 text-[#39ff88]" aria-hidden="true" />
                     Copied

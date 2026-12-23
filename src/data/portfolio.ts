@@ -27,12 +27,13 @@ export interface ProjectItem {
   title: string;
   category: string;
   period: string;
-  status: 'Completed' | 'In Progress' | 'Demonstration';
+  status: 'Live' | 'Completed' | 'In Progress' | 'Demonstration';
   featured?: boolean;
   summary: string;
   roleNote?: string;
   highlights: string[];
   stack: string[];
+  liveUrl?: string;
   githubUrl?: string;
   caseStudy?: {
     problem: string;
@@ -104,6 +105,8 @@ export const PROFILE = {
     'Application security fundamentals',
   ],
   email: 'manojkumar.badige2232@gmail.com',
+  phone: '+91 76010 44138',
+  phoneHref: 'tel:+917601044138',
   linkedinUrl: 'https://linkedin.com/in/manojkumarbadige',
   githubUrl: 'https://github.com/manojcyber-sec',
   resumePath: `${import.meta.env.BASE_URL}Manoj_Kumar_Cybersecurity_Application_Security_Resume.pdf`,
@@ -215,6 +218,27 @@ export const SKILL_GROUPS: SkillGroup[] = [
 ];
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'fuztik-storefront',
+    title: 'Fuztik — React E-Commerce Storefront',
+    category: 'Live Web Application · Frontend Engineering',
+    period: 'Live Deployment',
+    status: 'Live',
+    summary:
+      'Client-side React e-commerce storefront featuring a 12-item gadget catalog, interactive HTML5 canvas 3D product viewer, multi-facet filtering and sorting, cart persistence, validated checkout with promo & GST calculation, and automatic Netlify deployment.',
+    highlights: [
+      'App shell wrapped in BrowserRouter and StoreProvider with persistent Navbar, Footer, CartDrawer, Toast alerts, and SPA _redirects fallback on Netlify',
+      'Full route structure covering storefront (/, /products, /product-details, /checkout), info & support pages, account UI screens, and 404 fallback',
+      '12-item catalog in catalog.js with variants, specs, 20% OFF promos, and StoreContext state persisted in localStorage (fuztik_cart_v1, fuztik_orders_v1)',
+      'Multi-facet filtering and sorting by category, price range, rating, stock, brand, search query, and URL hash/query params',
+      'Checkout flow with shipping validation, Standard/Express delivery, FUZTIK10 promo code math, included 18% GST breakdown, and order confirmation',
+      'Interactive HTML5 <canvas> 3D product viewer (viewer3d.js) with 360° pointer drag, preset camera angles, 360° Spin, live color finishes, and Studio Photo fallback',
+      'Shared RegExp form validation (email, Indian mobile, strong passwords) with formatINR pricing and IntersectionObserver scroll reveals (runs purely in browser, no backend API yet)',
+    ],
+    stack: ['React', 'React Router', 'Context API', 'HTML5 Canvas', 'JavaScript', 'Netlify'],
+    liveUrl: 'https://fuztik.netlify.app/',
+    githubUrl: 'https://github.com/manojcyber-sec/React-Frontend',
+  },
   {
     id: 'soc-analyst-assistant',
     title: 'AI-Powered SOC Analyst Assistant',

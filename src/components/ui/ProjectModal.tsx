@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ArrowUpRight, Clock, Users, CheckCircle2 } from 'lucide-react';
+import { X, ArrowUpRight, Clock, Users, CheckCircle2, Globe } from 'lucide-react';
 import type { ProjectItem } from '../../data/portfolio';
 import { GithubIcon } from './BrandIcons';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
@@ -55,7 +55,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <div className="flex items-start justify-between gap-4">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#39ff88]/28 bg-[#39ff88]/10 px-2.5 py-0.5 font-mono text-[10px] tracking-wide text-[#39ff88] uppercase">
-                  {project.status === 'In Progress' ? (
+                  {project.status === 'Live' ? (
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#39ff88] animate-status-pulse" />
+                  ) : project.status === 'In Progress' ? (
                     <Clock className="h-3 w-3" aria-hidden="true" />
                   ) : project.status === 'Demonstration' ? (
                     <Users className="h-3 w-3" aria-hidden="true" />
@@ -127,22 +129,43 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#39ff88]/12 pt-5">
-              {project.githubUrl ? (
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#39ff88] px-4 py-2.5 font-mono text-xs font-semibold text-[#050807] transition hover:bg-[#5cff9d]"
-                >
-                  <GithubIcon className="h-4 w-4" />
-                  Open Repository
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              ) : (
-                <span className="font-mono text-xs text-[#5e826c]">
-                  Repository link not yet published
-                </span>
-              )}
+              <div className="flex flex-wrap items-center gap-2.5">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#39ff88] px-4 py-2.5 font-mono text-xs font-semibold text-[#050807] transition hover:bg-[#5cff9d]"
+                  >
+                    <Globe className="h-4 w-4" aria-hidden="true" />
+                    Open Live Site
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
+
+                {project.githubUrl ? (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 font-mono text-xs transition ${
+                      project.liveUrl
+                        ? 'border border-[#39ff88]/28 bg-[#050807] font-medium text-[#d7ffe6] hover:border-[#39ff88] hover:text-[#39ff88]'
+                        : 'bg-[#39ff88] font-semibold text-[#050807] hover:bg-[#5cff9d]'
+                    }`}
+                  >
+                    <GithubIcon className="h-4 w-4" />
+                    Open Repository
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                ) : (
+                  !project.liveUrl && (
+                    <span className="font-mono text-xs text-[#5e826c]">
+                      Repository link not yet published
+                    </span>
+                  )
+                )}
+              </div>
 
               <button
                 type="button"
