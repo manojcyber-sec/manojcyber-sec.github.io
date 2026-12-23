@@ -86,30 +86,21 @@ export function HomePage() {
                 <span className="text-[#39ff88]">{PROFILE.role}</span>
               </motion.div>
 
-              {/* Large circular profile portrait centered directly above name */}
+              {/* Natural transparent portrait floating directly on website background */}
               <motion.div
-                initial={prefersReduced ? false : { opacity: 0, scale: 0.94, y: 10 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
+                initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
-                className="mb-7 flex items-center justify-center"
+                className="mb-2 flex items-end justify-center sm:mb-3"
               >
-                <div className="relative h-56 w-56 rounded-full p-1 ring-2 ring-[#39ff88]/30 shadow-[0_0_48px_-12px_rgba(57,255,136,0.42)] sm:h-72 sm:w-72 lg:h-80 lg:w-80">
-                  <div className="h-full w-full overflow-hidden rounded-full border-2 border-[#39ff88]/45 bg-[#050807]">
-                    <img
-                      src={`${import.meta.env.BASE_URL}profile-avatar.webp`}
-                      alt={PROFILE.name}
-                      width={320}
-                      height={320}
-                      decoding="async"
-                      className="h-full w-full object-cover object-top"
-                    />
-                  </div>
-                  <span
-                    aria-hidden="true"
-                    style={{ right: '14.6%', bottom: '14.6%' }}
-                    className="absolute h-4 w-4 translate-x-1/2 translate-y-1/2 rounded-full border-2 border-[#050807] bg-[#39ff88] glow-dot-accent sm:h-5 sm:w-5"
-                  />
-                </div>
+                <img
+                  src={`${import.meta.env.BASE_URL}profile-avatar.webp`}
+                  alt={PROFILE.name}
+                  width={320}
+                  height={300}
+                  decoding="async"
+                  className="pointer-events-none h-auto w-56 select-none sm:w-72 lg:w-80"
+                />
               </motion.div>
 
               <motion.h1
